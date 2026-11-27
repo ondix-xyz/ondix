@@ -22,7 +22,7 @@ const SLUG = "ondix";
 const TICKER = "ONDIX";
 const DOMAIN = "ondix.xyz";
 /** X account of the project (the owner's handle, exactly as written in the order). */
-const X_HANDLE = "ondix";
+const X_HANDLE = "ondix_xyz";
 
 export const BRAND = {
   name: NAME,

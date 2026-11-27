@@ -41,8 +41,8 @@ export const BRAND = {
   description: `${NAME} is a public registry of research claims and their reruns. Each claim is one number from one paper, registered with its tolerance before anyone reruns it. Ondix reruns it on the published data with pinned code, compares the result, and keeps the evidence: data and code versions, logs, the report hash and the attestations of independent rerunners on Robinhood Chain. A verdict is Reproduced, Within tolerance, Not reproduced or Pending, never more than the evidence says.`,
   x: `https://x.com/${X_HANDLE}`,
   xHandle: `@${X_HANDLE}`,
-  // Public source repository: not created yet, so the link stays hidden until it exists.
-  github: "https://github.com/",
+  // Public source repository.
+  github: "https://github.com/ondix-xyz/ondix",
   ca: CA,
 } as const;
 

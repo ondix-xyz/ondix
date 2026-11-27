@@ -10,8 +10,8 @@ This repository is the working code behind https://ondix.xyz.
 
 - **What runs today.** Five claims from one 1988 sonar study (UCI "Connectionist Bench (Sonar, Mines vs. Rocks)"). Three have a reference rerun: nearest neighbour 82.60 % against a claimed 82.7 % (Within tolerance), a network without hidden units 76.63 % against 77.1 % on test sets (Within tolerance), and the same network 82.50 % against 89.4 % on training sets (Not reproduced). Two are Pending and say why. Every rerun also runs in your browser and should give the same report hash.
 - **"AI-assisted", plainly.** No AI model runs anywhere in this code today. The claim reader that drafts a claim's terms from a pasted sentence is rule-based and asks a question when a sentence holds several numbers. The rerun is plain, seeded TypeScript.
-- **Live data.** Chain facts (block, gas, Chainlink ETH/USD on Robinhood Chain) come through the site's own rate-limited relay. Ledger claims and events are read from the contract and its logs once it is deployed.
-- **The contract.** `OndixEvidenceLedger` records claims (hash + numeric terms), attestations (report hash + result, classed on chain), revokes, disputes and the verdict. It holds no funds and has no admin. **It is not deployed yet.** Until it is, each claim page offers a Practice ledger with the same rules, marked as practice.
+- **Live data.** Chain facts (block, gas, Chainlink ETH/USD on Robinhood Chain) come through the site's own rate-limited relay. Ledger claims and events are read from the live contract and its logs.
+- **The contract.** `OndixEvidenceLedger` records claims (hash + numeric terms), attestations (report hash + result, classed on chain), revokes, disputes and the verdict. It holds no funds and has no admin. It is live on Robinhood Chain at `0xdc30664c02d5d416d5ab71d5a02b797bfff99e5f` (verified source on Blockscout). Each claim page also offers a Practice ledger with the same rules, marked as practice.
 - **Planned, not built.** Paid reruns in a stablecoin, author replies, agent reruns, heavier benchmarks, an AI drafter, token features.
 - **What nothing here claims.** A verdict is a record of reruns under a stated protocol, not peer review and not a judgement of the authors. The ledger proves what was attested, not that it is true. No promised value for $ONDIX.
 
@@ -19,7 +19,7 @@ This repository is the working code behind https://ondix.xyz.
 
 | Path | What it is |
 |---|---|
-| `src/app/` | Pages (`/`, `/claims`, `/claims/[slug]`, `/rerun`, `/register`, `/ledger`, `/method`, `/token`, `/deploy` on localhost only) and API routes (`/api/ledger`, `/api/chain`, `/api/rpc`). |
+| `src/app/` | Pages (`/`, `/claims`, `/claims/[slug]`, `/rerun`, `/register`, `/ledger`, `/method`, `/token`) and API routes (`/api/ledger`, `/api/chain`, `/api/rpc`). |
 | `src/lib/rerun/` | The claim catalogue, the dataset parser, the rerun engine, reports and hashes, the browser rerun hook. |
 | `src/lib/registry/` | Reason bits, the quorum rules (mirror of the Solidity library), the practice ledger, the claim reader. |
 | `src/lib/server/` | Ledger reads (multicall + log scan), relay, rate limits, chain snapshot. |
@@ -52,7 +52,7 @@ The fork test needs a Robinhood Chain RPC: `forge test --match-contract Fork --f
 
 ### What was checked for this snapshot
 
-2026-11-27 (UTC+7), Node.js 25.8.2, forge 1.5.1: `npm run typecheck` exit 0; `npm test` 35 pass / 0 fail (the data file's SHA-256, the parser, seeded splits, every reference report hash recomputed from scratch, canonical JSON, reason-bit and verdict-code parity with the Solidity sources, the practice ledger replaying the contract scenarios, the claim reader, relay, rate limits, verify-deployment); `npx tsx scripts/rerun.mts --check` 3 of 3 SAME; `npm run build` 23 routes; `forge test` 17 unit and fuzz tests + 2 invariant tests passed (1,024 fuzz runs, 64 x 48 invariant calls); 1 fork test passed against Robinhood Chain (deploy, register, two attestations, dispute and withdrawal on real chain time). An end-to-end run on an anvil fork of Robinhood Chain (chain id 4663) passed 7 of 7: wallet dialog and network add, the navbar at 360, 390 and 1440 px, two browser reruns with the published report hashes, the practice ledger, the claim registered on chain with two attestations from the browser reruns and the verdict Within tolerance, the ledger page and registry reading the events, and a custom claim registered from the claim reader; `verify-deployment` MATCH (and FAIL for a wrong address); `/deploy` 200 on localhost and 404 on a public host. Not run: anything on mainnet (the ledger is not deployed).
+2026-11-27 (UTC+7), Node.js 25.8.2, forge 1.5.1: `npm run typecheck` exit 0; `npm test` 35 pass / 0 fail (the data file's SHA-256, the parser, seeded splits, every reference report hash recomputed from scratch, canonical JSON, reason-bit and verdict-code parity with the Solidity sources, the practice ledger replaying the contract scenarios, the claim reader, relay, rate limits, verify-deployment); `npx tsx scripts/rerun.mts --check` 3 of 3 SAME; `npm run build` 22 routes; `forge test` 17 unit and fuzz tests + 2 invariant tests passed (1,024 fuzz runs, 64 x 48 invariant calls); 1 fork test passed against Robinhood Chain (deploy, register, two attestations, dispute and withdrawal on real chain time). An end-to-end run on an anvil fork of Robinhood Chain (chain id 4663) passed 7 of 7: wallet dialog and network add, the navbar at 360, 390 and 1440 px, two browser reruns with the published report hashes, the practice ledger, the claim registered on chain with two attestations from the browser reruns and the verdict Within tolerance, the ledger page and registry reading the events, and a custom claim registered from the claim reader; `verify-deployment` MATCH (and FAIL for a wrong address); `/deploy` 200 on localhost and 404 on a public host. Deployment check 2026-11-27: `verify-deployment` MATCH against the mainnet ledger (runtime and creation input byte for byte). Not run: claims or attestations on mainnet.
 
 ## Look at the site
 
@@ -68,7 +68,7 @@ Open http://localhost:6940. Everything works with no configuration: the registry
 
 | Contract | Address | Explorer |
 |---|---|---|
-| OndixEvidenceLedger (with the internal library OndixQuorumMath) | not deployed yet | — |
+| OndixEvidenceLedger (with the internal library OndixQuorumMath) | `0xdc30664c02d5d416d5ab71d5a02b797bfff99e5f` | [Blockscout](https://robinhoodchain.blockscout.com/address/0xdc30664c02d5d416d5ab71d5a02b797bfff99e5f) |
 
 A claim is registered with its hash, the hash of its source, a metric label, the claimed value, the exact band and the tolerance (all scaled by 1e6) and a quorum of 1 to 16. Each attestation carries a report hash and a result; the contract classes it as exact, within tolerance or outside. The verdict is Reproduced when the quorum is exact, Within tolerance when the quorum is exact or within, Not reproduced when the quorum is outside, and Pending otherwise, including when both sides reach the quorum. The registrant cannot attest its own claim. The registrant or another attester of the same claim can dispute an attestation, which stops counting until every dispute on it is withdrawn. `checkRegister`, `checkAttest` and `checkDispute` return the reason bits before anyone signs. No owner, no upgrade, no funds.
 
@@ -76,6 +76,12 @@ A claim is registered with its hash, the hash of its source, a metric label, the
 
 ```
 npm run verify-deployment -- --ledger <address> --ledger-tx <creation tx>
+```
+
+For the live ledger:
+
+```
+npm run verify-deployment -- --ledger 0xdc30664c02d5d416d5ab71d5a02b797bfff99e5f --ledger-tx 0x781741d8f5337d134b21fb36dcb4d67c4ae1a3dac5ab338796c4ae7c48716098
 ```
 
 The script compares the bytecode on Robinhood Chain with the build in this repository, checks the creation transaction, and prints MATCH or the first difference.
@@ -118,7 +124,7 @@ $ONDIX is the community token of Ondix on Robinhood Chain. Contract address: ann
 | `STORE_KEY_PREFIX` | Key prefix in a shared store | text, default `ondix:` |
 
 3. Point the domain at the host and check `/` (200), `/api/chain` (JSON with a block number) and `/data/sonar.all-data` (200).
-4. Contract: run the site locally, open `/deploy` (localhost only), deploy `OndixEvidenceLedger` (no constructor arguments) from your own wallet, put the address, block and transaction into `src/config/contracts.ts`, and run `npm run verify-deployment`.
+4. Contract: deploy `OndixEvidenceLedger` (no constructor arguments) from your own wallet (one creation transaction), put the address, block and transaction into `src/config/contracts.ts`, and run `npm run verify-deployment`.
 
 ## Contributing
 

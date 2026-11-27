@@ -7,6 +7,7 @@ import { FactsStrip } from "@/components/home/FactsStrip";
 import { ClaimTabs } from "@/components/home/ClaimTabs";
 import { MarkGlyph } from "@/components/site/Mark";
 import { BRAND, CHAIN } from "@/config/brand";
+import { CONTRACTS, ledgerLive } from "@/config/contracts";
 import { CLAIMS, PAPER, claimBySlug } from "@/lib/rerun/claims";
 import { DATASET } from "@/lib/rerun/data";
 import { ENGINE_VERSION } from "@/lib/rerun/engine";
@@ -236,7 +237,15 @@ export default function Home() {
               <div className="dither" style={{ ["--dc" as string]: "rgba(228,255,62,0.5)" }} />
               <p className="label">Ledger</p>
               <p className="mt-3 text-[22px] font-semibold uppercase leading-tight">OndixEvidenceLedger</p>
-              <p className="mt-3 text-[13px] text-[var(--muted)]">Not deployed yet. Until it is, the claim pages show a practice ledger with the same rules, marked as practice.</p>
+              <p className="mt-3 text-[13px] text-[var(--muted)]">
+                {ledgerLive() ? (
+                  <>
+                    Live on {CHAIN.name}: <span className="mono break-all">{CONTRACTS.ledger}</span>. The claim pages also keep a practice ledger with the same rules, marked as practice.
+                  </>
+                ) : (
+                  "Not deployed yet. Until it is, the claim pages show a practice ledger with the same rules, marked as practice."
+                )}
+              </p>
             </div>
           </div>
         </div>

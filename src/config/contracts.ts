@@ -1,19 +1,19 @@
 import { isAddress } from "@/config/brand";
 
 /*
- * Ondix's own contract on Robinhood Chain (chain 4663). Not deployed yet: the owner deploys it from /deploy (localhost only), then
- * pastes the address, block and creation tx here. Check it yourself: `npm run verify-deployment -- --ledger <address>
+ * Ondix's own contract on Robinhood Chain (chain 4663). Deployed 27 Nov 2026 by the owner; address, block and creation tx
+ * below. Check it yourself: `npm run verify-deployment -- --ledger <address>
  * --ledger-tx <tx>` prints MATCH.
  *   ledger  OndixEvidenceLedger (+ internal library OndixQuorumMath, inlined): claims with their terms (claim hash, value, exact
  *           band, tolerance, quorum), attestations (report hash, result, class), revoke, disputes, verdict from the quorum.
  *           No funds, no admin, no upgrade.
  */
 const DEPLOYED = {
-  ledger: "",
+  ledger: "0xdc30664c02d5d416d5ab71d5a02b797bfff99e5f",
   /** Block of the deployment transaction (log scans start here). */
-  block: 0,
+  block: 124238438,
   /** Creation transaction. */
-  tx: "",
+  tx: "0x781741d8f5337d134b21fb36dcb4d67c4ae1a3dac5ab338796c4ae7c48716098",
 };
 
 /**

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Kick, PageHead, Tag } from "@/components/site/PageHead";
 import { JsonLd } from "@/components/JsonLd";
 import { CHAIN } from "@/config/brand";
+import { ledgerLive } from "@/config/contracts";
 import { FAQ } from "@/lib/faq";
 import { PAPER } from "@/lib/rerun/claims";
 import { DATASET } from "@/lib/rerun/data";
@@ -18,7 +19,7 @@ const STATUS: [string, "proto" | "concept", string][] = [
   ["Claim registry with reference reruns (3 claims rerun, 2 waiting)", "proto", "Runs on this site; the numbers come from real reruns."],
   ["Rerun in the browser with the same report hash", "proto", "Download, SHA-256 check, seeded engine, keccak256 of the canonical report."],
   ["Rule-based claim reader", "proto", "Drafts terms from a sentence; asks when a sentence holds several numbers. No AI model."],
-  ["OndixEvidenceLedger contract", "proto", "Built and tested; not deployed yet. Practice ledger with the same rules meanwhile."],
+  ["OndixEvidenceLedger contract", "proto", ledgerLive() ? `Built, tested and live on ${CHAIN.name}. The practice ledger keeps the same rules.` : "Built and tested; not deployed yet. Practice ledger with the same rules meanwhile."],
   ["AI drafting of claims and protocols", "concept", "Would need a documented model key; not wired."],
   ["Paid rerun jobs (stablecoin) and compute for heavy claims", "concept", "Ondix holds no funds today."],
   ["Author responses, agent reruns, more datasets", "concept", "Not built."],

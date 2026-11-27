@@ -1,0 +1,85 @@
+{
+ "hash": "0x26e232a29cb2452356560321879e1500dcfdfe26344d31b12669fe537dfc322d",
+ "report": {
+  "schema": "ondix.report/1",
+  "claim": {
+   "slug": "sonar-nearest-neighbour",
+   "hash": "0x4befb55fa272de0b746e1d602603ed0bd782f736d24edcb61d23ceab648212b7",
+   "statement": "A nearest neighbour classifier on the same data gave an 82.7% probability of correct classification."
+  },
+  "data": {
+   "name": "UCI Connectionist Bench (Sonar, Mines vs. Rocks)",
+   "sha256": "e90434cdbf00fcf93ffa911fe447ae25606979658e60f1d32e155c3b5240234d",
+   "rows": 208
+  },
+  "code": {
+   "engine": "ondix-rerun 1.0.0",
+   "protocol": "kfold13x10",
+   "model": {
+    "model": "knn1"
+   }
+  },
+  "claimedMicro": 82700000,
+  "exactBandMicro": 50000,
+  "toleranceMicro": 2000000,
+  "primary": {
+   "protocol": "kfold13x10",
+   "model": {
+    "model": "knn1"
+   },
+   "correct": 1718,
+   "total": 2080,
+   "valueMicro": 82596154,
+   "perSeed": [
+    83653846,
+    83173077,
+    83173077,
+    82211538,
+    82211538,
+    81730769,
+    81730769,
+    82692308,
+    83173077,
+    82211538
+   ]
+  },
+  "sensitivity": {
+   "protocol": "loo",
+   "model": {
+    "model": "knn1"
+   },
+   "correct": 172,
+   "total": 208,
+   "valueMicro": 82692308,
+   "perSeed": [
+    82692308
+   ],
+   "why": "The study does not say how the nearest-neighbour figure was split; leave-one-out is the other common reading."
+  },
+  "differenceMicro": -103846,
+  "class": 2,
+  "sensitivityClass": 1
+ },
+ "log": [
+  "claim   sonar-nearest-neighbour",
+  "hash    0x4befb55fa272de0b746e1d602603ed0bd782f736d24edcb61d23ceab648212b7",
+  "data    UCI Connectionist Bench (Sonar, Mines vs. Rocks), 208 rows, sha256 e90434cdbf00fcf9…",
+  "engine  ondix-rerun 1.0.0",
+  "[kfold13x10] 1-nearest-neighbour: 13 sets x 16 rows, seeds 1..10",
+  "[kfold13x10] seed  1: 174 / 208 = 83.6538 %",
+  "[kfold13x10] seed  2: 173 / 208 = 83.1731 %",
+  "[kfold13x10] seed  3: 173 / 208 = 83.1731 %",
+  "[kfold13x10] seed  4: 171 / 208 = 82.2115 %",
+  "[kfold13x10] seed  5: 171 / 208 = 82.2115 %",
+  "[kfold13x10] seed  6: 170 / 208 = 81.7308 %",
+  "[kfold13x10] seed  7: 170 / 208 = 81.7308 %",
+  "[kfold13x10] seed  8: 172 / 208 = 82.6923 %",
+  "[kfold13x10] seed  9: 173 / 208 = 83.1731 %",
+  "[kfold13x10] seed 10: 171 / 208 = 82.2115 %",
+  "[kfold13x10] all seeds: 1718 / 2080 = 82.5962 %",
+  "sensitivity: The study does not say how the nearest-neighbour figure was split; leave-one-out is the other common reading.",
+  "[loo] 1-nearest-neighbour: 208 leave-one-out tests",
+  "[loo] 172 / 208 correct = 82.6923 %",
+  "report  0x26e232a29cb2452356560321879e1500dcfdfe26344d31b12669fe537dfc322d"
+ ]
+}

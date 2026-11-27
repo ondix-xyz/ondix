@@ -1,0 +1,110 @@
+{
+ "hash": "0x21a41010f2e5b2d86359aaec8b595fc333acf2e1758f84ea79864af96afd73db",
+ "report": {
+  "schema": "ondix.report/1",
+  "claim": {
+   "slug": "sonar-no-hidden-test",
+   "hash": "0x81cee50ff5cdbfda40dc97cf1401dade7148df9ceda78ad6fee5d3bbad41fb4f",
+   "statement": "Angle-independent series, network with 0 hidden units: 77.1% right on the test set (std. dev. 8.3)."
+  },
+  "data": {
+   "name": "UCI Connectionist Bench (Sonar, Mines vs. Rocks)",
+   "sha256": "e90434cdbf00fcf93ffa911fe447ae25606979658e60f1d32e155c3b5240234d",
+   "rows": 208
+  },
+  "code": {
+   "engine": "ondix-rerun 1.0.0",
+   "protocol": "kfold13x10",
+   "model": {
+    "model": "net0",
+    "update": "batch",
+    "measure": "test"
+   }
+  },
+  "claimedMicro": 77100000,
+  "exactBandMicro": 50000,
+  "toleranceMicro": 2000000,
+  "primary": {
+   "protocol": "kfold13x10",
+   "model": {
+    "model": "net0",
+    "update": "batch",
+    "measure": "test"
+   },
+   "correct": 1594,
+   "total": 2080,
+   "valueMicro": 76634615,
+   "perSeed": [
+    77884615,
+    75961538,
+    76442308,
+    77403846,
+    76923077,
+    75961538,
+    76923077,
+    76442308,
+    76442308,
+    75961538
+   ]
+  },
+  "sensitivity": {
+   "protocol": "kfold13x10",
+   "model": {
+    "model": "net0",
+    "update": "pattern",
+    "measure": "test"
+   },
+   "correct": 1242,
+   "total": 2080,
+   "valueMicro": 59711538,
+   "perSeed": [
+    59615385,
+    59134615,
+    58653846,
+    60576923,
+    59134615,
+    62500000,
+    58653846,
+    61057692,
+    60096154,
+    57692308
+   ],
+   "why": "The study calls its weight update slightly different from the standard form without giving it; per-pattern updates are the other reading."
+  },
+  "differenceMicro": -465385,
+  "class": 2,
+  "sensitivityClass": 3
+ },
+ "log": [
+  "claim   sonar-no-hidden-test",
+  "hash    0x81cee50ff5cdbfda40dc97cf1401dade7148df9ceda78ad6fee5d3bbad41fb4f",
+  "data    UCI Connectionist Bench (Sonar, Mines vs. Rocks), 208 rows, sha256 e90434cdbf00fcf9…",
+  "engine  ondix-rerun 1.0.0",
+  "[kfold13x10] no-hidden-unit network (batch updates, test accuracy): 13 sets x 16 rows, seeds 1..10",
+  "[kfold13x10] seed  1: 162 / 208 = 77.8846 %",
+  "[kfold13x10] seed  2: 158 / 208 = 75.9615 %",
+  "[kfold13x10] seed  3: 159 / 208 = 76.4423 %",
+  "[kfold13x10] seed  4: 161 / 208 = 77.4038 %",
+  "[kfold13x10] seed  5: 160 / 208 = 76.9231 %",
+  "[kfold13x10] seed  6: 158 / 208 = 75.9615 %",
+  "[kfold13x10] seed  7: 160 / 208 = 76.9231 %",
+  "[kfold13x10] seed  8: 159 / 208 = 76.4423 %",
+  "[kfold13x10] seed  9: 159 / 208 = 76.4423 %",
+  "[kfold13x10] seed 10: 158 / 208 = 75.9615 %",
+  "[kfold13x10] all seeds: 1594 / 2080 = 76.6346 %",
+  "sensitivity: The study calls its weight update slightly different from the standard form without giving it; per-pattern updates are the other reading.",
+  "[kfold13x10] no-hidden-unit network (pattern updates, test accuracy): 13 sets x 16 rows, seeds 1..10",
+  "[kfold13x10] seed  1: 124 / 208 = 59.6154 %",
+  "[kfold13x10] seed  2: 123 / 208 = 59.1346 %",
+  "[kfold13x10] seed  3: 122 / 208 = 58.6538 %",
+  "[kfold13x10] seed  4: 126 / 208 = 60.5769 %",
+  "[kfold13x10] seed  5: 123 / 208 = 59.1346 %",
+  "[kfold13x10] seed  6: 130 / 208 = 62.5000 %",
+  "[kfold13x10] seed  7: 122 / 208 = 58.6538 %",
+  "[kfold13x10] seed  8: 127 / 208 = 61.0577 %",
+  "[kfold13x10] seed  9: 125 / 208 = 60.0962 %",
+  "[kfold13x10] seed 10: 120 / 208 = 57.6923 %",
+  "[kfold13x10] all seeds: 1242 / 2080 = 59.7115 %",
+  "report  0x21a41010f2e5b2d86359aaec8b595fc333acf2e1758f84ea79864af96afd73db"
+ ]
+}
